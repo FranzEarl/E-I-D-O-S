@@ -28,3 +28,13 @@ Type `help` for a hint. Type `exit` or `quit` to close the program.
 ## Learning path
 
 We will move forward at a comfortable pace: improve the rules, explore how text can be split into tokens, learn simple statistics and text prediction, then build small learning models. Later steps should grow from questions and experiments, rather than adding complexity just to make the project bigger.
+
+## Checks
+
+Run the chatbot's small standard-library test suite locally with:
+
+```text
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs this suite and checks Python syntax for pull requests and pushes to `main`.
