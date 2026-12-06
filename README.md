@@ -1,1 +1,40 @@
 # E-I-D-O-S
+
+**Built from curiosity. Developed through understanding.**
+
+E-I-D-O-S is a from-scratch learning project exploring how conversational programs work. We will build it gradually and make each part understandable before adding more.
+
+## First milestone: a tiny terminal chatbot
+
+Version 0.1 reads messages in the terminal and uses a few hand-written rules to choose replies. It can greet you, explain its limited abilities, and identify itself. It does not learn, understand language, or use an AI service; those limits are part of what this first step helps us see.
+
+### Run it
+
+With Python installed, open a terminal in this folder and run:
+
+```text
+python main.py
+```
+
+Type `help` for a hint. Type `exit` or `quit` to close the program.
+
+## What to learn from this version
+
+- `input()` reads a message and `print()` displays a reply.
+- A `while` loop keeps the conversation going.
+- `if` statements and sets match a few known messages.
+- Functions give the conversation and reply rules clear jobs.
+
+## Learning path
+
+We will move forward at a comfortable pace: improve the rules, explore how text can be split into tokens, learn simple statistics and text prediction, then build small learning models. Later steps should grow from questions and experiments, rather than adding complexity just to make the project bigger.
+
+## Checks
+
+Run the chatbot's small standard-library test suite locally with:
+
+```text
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs this suite and checks Python syntax for pull requests and pushes to `main`.

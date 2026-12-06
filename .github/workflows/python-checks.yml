@@ -1,0 +1,28 @@
+name: E-I-D-O-S checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check Python syntax
+        run: python -m py_compile main.py tests/test_chatbot.py
+
+      - name: Run chatbot tests
+        run: python -m unittest discover -s tests -v
