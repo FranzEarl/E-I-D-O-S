@@ -1,21 +1,32 @@
 """A tiny rule-based terminal chatbot for Project E-I-D-O-S."""
 
+import re
+
+
+def tokenize(message):
+    """Lowercase a message and split it into word tokens."""
+    return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)?", message.lower())
+
 
 def get_response(message):
     """Choose a reply using a few rules written by us."""
-    text = message.strip().lower().strip(".,!?;:")
+    tokens = tokenize(message)
 
-    if text in {"hi", "hello", "hey"}:
+    if any(token in {"hi", "hello", "hey"} for token in tokens):
         return "Hello! What would you like to talk about?"
-    if text in {"help", "what can you do", "commands"}:
+    if (
+        "help" in tokens
+        or "commands" in tokens
+        or tokens == ["what", "can", "you", "do"]
+    ):
         return "You can say hello, ask for my name, say thanks, or type exit to leave."
-    if "your name" in text or text == "name":
+    if tokens[-2:] == ["your", "name"] or tokens == ["name"]:
         return "I'm E-I-D-O-S, a small program we're building step by step."
-    if text in {"how are you", "how's it going"}:
+    if tokens in (["how", "are", "you"], ["how's", "it", "going"]):
         return "I'm just a set of simple rules, but I'm ready to chat!"
-    if text in {"thanks", "thank you", "thx"}:
+    if "thanks" in tokens or "thx" in tokens or tokens[:2] == ["thank", "you"]:
         return "You're welcome!"
-    if text in {"bye", "goodbye", "see you"}:
+    if "bye" in tokens or "goodbye" in tokens or tokens[-2:] == ["see", "you"]:
         return "Goodbye!"
 
     return "I don't know how to answer that yet. I'm using simple rules, not learning from the conversation."
