@@ -25,7 +25,7 @@ Type `exit` or `quit` to close the program.
 - `input()` reads a message and `print()` displays a reply.
 - A `while` loop keeps the conversation going.
 - `tokenize()` lowercases a message and splits it into words before the rules look for keywords and phrases.
-- `if` statements match a few known words and phrases.
+- `if` statements match known words and phrases; rule order decides which reply wins when intents overlap.
 - Functions give the conversation and reply rules clear jobs.
 
 ## Learning path

@@ -21,6 +21,9 @@ class ChatbotResponseTests(unittest.TestCase):
     def test_greeting_keyword_matches_in_a_sentence(self):
         self.assertIn("Hello!", get_response("Well, hello there!"))
 
+    def test_help_takes_priority_over_a_greeting(self):
+        self.assertIn("say hello", get_response("Hello, can you help me?"))
+
     def test_help_explains_current_abilities(self):
         self.assertIn("say hello", get_response("help"))
 
@@ -33,6 +36,9 @@ class ChatbotResponseTests(unittest.TestCase):
     def test_name_phrase_matches_in_a_longer_sentence(self):
         self.assertIn("E-I-D-O-S", get_response("Please tell me your name!"))
 
+    def test_name_takes_priority_over_a_greeting(self):
+        self.assertIn("E-I-D-O-S", get_response("Hi, what is your name?"))
+
     def test_status_prompt_has_a_simple_reply(self):
         self.assertIn("simple rules", get_response("How are you?!"))
 
@@ -44,6 +50,12 @@ class ChatbotResponseTests(unittest.TestCase):
 
     def test_goodbye_receives_a_reply(self):
         self.assertIn("Goodbye", get_response("bye"))
+
+    def test_goodbye_takes_priority_over_thanks(self):
+        self.assertIn("Goodbye", get_response("Thanks, goodbye!"))
+
+    def test_partial_keyword_matches_stay_unknown(self):
+        self.assertIn("I don't know how", get_response("They helped me"))
 
     def test_unknown_message_explains_the_limit(self):
         self.assertIn("simple rules", get_response("Tell me a story"))
