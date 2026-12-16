@@ -17,7 +17,8 @@ python main.py
 ```
 
 Type `help` for a hint. It also recognizes greetings, questions about its name,
-status prompts, and thanks. Type `exit` or `quit` to close the program.
+status prompts, and thanks. Matching ignores letter case and common ending
+punctuation. Type `exit` or `quit` to close the program.
 
 ## What to learn from this version
 
@@ -38,4 +39,4 @@ Run the chatbot's small standard-library test suite locally with:
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions runs this suite and checks Python syntax for pull requests and pushes to `main`.
+GitHub Actions runs this suite and checks Python syntax for pull requests and pushes to `main` and `development`.

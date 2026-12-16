@@ -3,15 +3,15 @@
 
 def get_response(message):
     """Choose a reply using a few rules written by us."""
-    text = message.strip().lower()
+    text = message.strip().lower().strip(".,!?;:")
 
     if text in {"hi", "hello", "hey"}:
         return "Hello! What would you like to talk about?"
-    if text in {"help", "what can you do?", "commands"}:
+    if text in {"help", "what can you do", "commands"}:
         return "You can say hello, ask for my name, say thanks, or type exit to leave."
     if "your name" in text or text == "name":
         return "I'm E-I-D-O-S, a small program we're building step by step."
-    if text in {"how are you?", "how are you", "how's it going?"}:
+    if text in {"how are you", "how's it going"}:
         return "I'm just a set of simple rules, but I'm ready to chat!"
     if text in {"thanks", "thank you", "thx"}:
         return "You're welcome!"
