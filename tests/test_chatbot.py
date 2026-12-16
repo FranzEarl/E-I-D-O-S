@@ -1,6 +1,9 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import unittest
+from unittest.mock import patch
 
-from main import get_response, tokenize
+from main import get_response, main, tokenize
 
 
 class TokenizeTests(unittest.TestCase):
@@ -44,6 +47,34 @@ class ChatbotResponseTests(unittest.TestCase):
 
     def test_unknown_message_explains_the_limit(self):
         self.assertIn("simple rules", get_response("Tell me a story"))
+
+
+class ChatbotLoopTests(unittest.TestCase):
+    def run_chat(self, inputs):
+        output = StringIO()
+        with patch("builtins.input", side_effect=inputs), redirect_stdout(output):
+            main()
+        return output.getvalue()
+
+    def test_blank_input_is_ignored(self):
+        output = self.run_chat(["", "   ", "hello", "exit"])
+
+        self.assertEqual(1, output.count("E-I-D-O-S: Hello!"))
+        self.assertIn("E-I-D-O-S: Goodbye!", output)
+
+    def test_exit_and_quit_end_the_conversation(self):
+        for command in ("exit", "  QUIT  "):
+            with self.subTest(command=command):
+                output = self.run_chat([command])
+                self.assertIn("E-I-D-O-S: Goodbye!", output)
+                self.assertNotIn("I don't know how to answer", output)
+
+    def test_end_of_file_ends_the_conversation(self):
+        output = StringIO()
+        with patch("builtins.input", side_effect=EOFError), redirect_stdout(output):
+            main()
+
+        self.assertIn("E-I-D-O-S: Goodbye!", output.getvalue())
 
 
 if __name__ == "__main__":
