@@ -16,7 +16,8 @@ With Python installed, open a terminal in this folder and run:
 python main.py
 ```
 
-Type `help` for a hint. Type `exit` or `quit` to close the program.
+Type `help` for a hint. It also recognizes greetings, questions about its name,
+status prompts, and thanks. Type `exit` or `quit` to close the program.
 
 ## What to learn from this version
 

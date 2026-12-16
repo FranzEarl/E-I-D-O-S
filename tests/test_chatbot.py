@@ -8,10 +8,19 @@ class ChatbotResponseTests(unittest.TestCase):
         self.assertIn("Hello!", get_response("HELLO"))
 
     def test_help_explains_current_abilities(self):
-        self.assertIn("simple prompts", get_response("help"))
+        self.assertIn("say hello", get_response("help"))
 
     def test_name_prompt_identifies_eidos(self):
         self.assertIn("E-I-D-O-S", get_response("What is your name?"))
+
+    def test_status_prompt_has_a_simple_reply(self):
+        self.assertIn("simple rules", get_response("How are you?"))
+
+    def test_thanks_receives_a_reply(self):
+        self.assertIn("You're welcome", get_response("thank you"))
+
+    def test_goodbye_receives_a_reply(self):
+        self.assertIn("Goodbye", get_response("bye"))
 
     def test_unknown_message_explains_the_limit(self):
         self.assertIn("simple rules", get_response("Tell me a story"))
