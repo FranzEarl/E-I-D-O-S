@@ -17,14 +17,15 @@ python main.py
 ```
 
 Type `help` for a hint. It also recognizes greetings, questions about its name,
-status prompts, and thanks. Matching ignores letter case and common ending
-punctuation. Type `exit` or `quit` to close the program.
+status prompts, and thanks. Matching ignores letter case and punctuation.
+Type `exit` or `quit` to close the program.
 
 ## What to learn from this version
 
 - `input()` reads a message and `print()` displays a reply.
 - A `while` loop keeps the conversation going.
-- `if` statements and sets match a few known messages.
+- `tokenize()` lowercases a message and splits it into words before the rules look for keywords and phrases.
+- `if` statements match a few known words and phrases.
 - Functions give the conversation and reply rules clear jobs.
 
 ## Learning path
