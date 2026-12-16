@@ -30,7 +30,10 @@ Type `exit` or `quit` to close the program.
 
 ## Learning path
 
-We will move forward at a comfortable pace: improve the rules, explore how text can be split into tokens, learn simple statistics and text prediction, then build small learning models. Later steps should grow from questions and experiments, rather than adding complexity just to make the project bigger.
+We will move forward at a comfortable pace: improve the rules, explore how text
+can be split into tokens, learn simple statistics and text prediction, then
+build small learning models. See the [detailed learning roadmap](ROADMAP.md) for
+milestones, prerequisites, and completion goals.
 
 ## Checks
 
