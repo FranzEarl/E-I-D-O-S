@@ -9,11 +9,9 @@ def tokenize(message):
 
 
 def get_response(message):
-    """Choose a reply using a few rules written by us."""
+    """Choose a reply, checking specific intents before general greetings."""
     tokens = tokenize(message)
 
-    if any(token in {"hi", "hello", "hey"} for token in tokens):
-        return "Hello! What would you like to talk about?"
     if (
         "help" in tokens
         or "commands" in tokens
@@ -24,10 +22,12 @@ def get_response(message):
         return "I'm E-I-D-O-S, a small program we're building step by step."
     if tokens in (["how", "are", "you"], ["how's", "it", "going"]):
         return "I'm just a set of simple rules, but I'm ready to chat!"
-    if "thanks" in tokens or "thx" in tokens or tokens[:2] == ["thank", "you"]:
-        return "You're welcome!"
     if "bye" in tokens or "goodbye" in tokens or tokens[-2:] == ["see", "you"]:
         return "Goodbye!"
+    if "thanks" in tokens or "thx" in tokens or tokens[:2] == ["thank", "you"]:
+        return "You're welcome!"
+    if any(token in {"hi", "hello", "hey"} for token in tokens):
+        return "Hello! What would you like to talk about?"
 
     return "I don't know how to answer that yet. I'm using simple rules, not learning from the conversation."
 
