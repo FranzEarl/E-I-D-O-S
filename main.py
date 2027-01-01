@@ -3,14 +3,49 @@
 import re
 
 
+class ConversationState:
+    """Remember limited information for the duration of one conversation."""
+
+    def __init__(self):
+        self.name = None
+
+    def reset(self):
+        self.name = None
+
+
 def tokenize(message):
     """Lowercase a message and split it into word tokens."""
     return re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)?", message.lower())
 
 
-def get_response(message):
+def get_response(message, state=None):
     """Choose a reply, checking specific intents before general greetings."""
+    if state is None:
+        state = ConversationState()
+
     tokens = tokenize(message)
+
+    name_match = re.search(r"\bmy name is ([a-z][a-z0-9'-]*)\b", message, re.IGNORECASE)
+    if name_match:
+        state.name = name_match.group(1)
+        return f"Nice to meet you, {state.name}!"
+
+    if "forget" in tokens and "name" in tokens:
+        state.reset()
+        return "I've forgotten the name I had stored."
+
+    if "reset" in tokens:
+        state.reset()
+        return "I've reset the conversation state."
+
+    if (
+        ("remember" in tokens and "name" in tokens)
+        or tokens == ["what", "is", "my", "name"]
+        or tokens[-4:] == ["do", "you", "remember", "my", "name"]
+    ):
+        if state.name:
+            return f"You told me your name is {state.name}."
+        return "I don't know your name yet. You can tell me with 'my name is ...'."
 
     if (
         "help" in tokens
@@ -35,6 +70,7 @@ def get_response(message):
 def main():
     print("E-I-D-O-S v0.1 — a small learning project")
     print("Type 'help' to see what I can do, or 'exit' to leave.")
+    state = ConversationState()
 
     while True:
         try:
@@ -50,7 +86,7 @@ def main():
         if not message.strip():
             continue
 
-        print("E-I-D-O-S:", get_response(message))
+        print("E-I-D-O-S:", get_response(message, state))
 
 
 if __name__ == "__main__":
