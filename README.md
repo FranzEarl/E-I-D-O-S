@@ -23,6 +23,21 @@ or say `forget my name` to clear that stored name. A `reset` command clears the
 stored state as well. State remains in memory only and is cleared when the
 program closes. Type `exit` or `quit` to close the program.
 
+## Explore a sample text corpus
+
+Run the separate statistics experiment with:
+
+```text
+python text_stats.py
+```
+
+It reports token totals, case-sensitive and lowercased word frequencies, and a
+small stop-word-removal comparison. You can provide another UTF-8 text file as
+an optional argument. The bundled original sample text and its usage terms are
+documented in [`data/README.md`](data/README.md). Stop-word removal is only an
+experiment: it discards words that can carry grammatical and contextual
+information.
+
 ## What to learn from this version
 
 - `input()` reads a message and `print()` displays a reply.
@@ -30,6 +45,7 @@ program closes. Type `exit` or `quit` to close the program.
 - `tokenize()` lowercases a message and splits it into words before the rules look for keywords and phrases.
 - `if` statements match known words and phrases; rule order decides which reply wins when intents overlap.
 - Functions give the conversation and reply rules clear jobs.
+- `text_stats.py` counts words in a corpus separately from the interactive chatbot.
 
 ## Learning path
 
