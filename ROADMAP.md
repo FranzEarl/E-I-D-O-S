@@ -37,7 +37,7 @@ fallback. The milestones below build on that base.
 
 ### 1. Make the rule-based chatbot reliable
 
-**Status: next**
+**Status: complete**
 
 **Goal:** Understand the limits of hand-written rules and make their behavior
 predictable as the list of supported phrases grows.
@@ -58,6 +58,7 @@ clear fallback.
 ### 2. Add small, explicit conversation state
 
 **Depends on:** Milestone 1
+**Status: complete**
 
 **Goal:** Learn the difference between a stateless reply function and a
 conversation that remembers information temporarily.

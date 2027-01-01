@@ -3,7 +3,7 @@ from io import StringIO
 import unittest
 from unittest.mock import patch
 
-from main import get_response, main, tokenize
+from main import ConversationState, get_response, main, tokenize
 
 
 class TokenizeTests(unittest.TestCase):
@@ -61,6 +61,47 @@ class ChatbotResponseTests(unittest.TestCase):
         self.assertIn("simple rules", get_response("Tell me a story"))
 
 
+class ConversationStateTests(unittest.TestCase):
+    def test_remembers_a_name_in_the_same_conversation(self):
+        state = ConversationState()
+
+        response = get_response("My name is Ada", state)
+        self.assertIn("Nice to meet you, Ada", response)
+        self.assertIn("Ada", get_response("What is my name?", state))
+
+    def test_missing_name_is_explained(self):
+        state = ConversationState()
+
+        self.assertIn("don't know your name", get_response("What is my name?", state))
+
+    def test_changed_name_replaces_the_previous_name(self):
+        state = ConversationState()
+        get_response("My name is Ada", state)
+
+        get_response("My name is Grace", state)
+
+        self.assertIn("Grace", get_response("What is my name?", state))
+        self.assertNotIn("Ada", get_response("What is my name?", state))
+
+    def test_forget_name_clears_state(self):
+        state = ConversationState()
+        get_response("My name is Ada", state)
+
+        response = get_response("Forget my name", state)
+
+        self.assertIn("forgotten", response)
+        self.assertIn("don't know", get_response("What is my name?", state))
+
+    def test_reset_clears_state(self):
+        state = ConversationState()
+        get_response("My name is Ada", state)
+
+        response = get_response("Reset", state)
+
+        self.assertIn("reset", response)
+        self.assertIn("don't know", get_response("What is my name?", state))
+
+
 class ChatbotLoopTests(unittest.TestCase):
     def run_chat(self, inputs):
         output = StringIO()
@@ -87,6 +128,15 @@ class ChatbotLoopTests(unittest.TestCase):
             main()
 
         self.assertIn("E-I-D-O-S: Goodbye!", output.getvalue())
+
+    def test_name_state_persists_across_loop_messages(self):
+        output = self.run_chat(
+            ["My name is Ada", "What is my name?", "Forget my name", "What is my name?", "exit"]
+        )
+
+        self.assertIn("Nice to meet you, Ada", output)
+        self.assertEqual(1, output.count("I don't know your name"))
+        self.assertIn("forgotten", output)
 
 
 if __name__ == "__main__":

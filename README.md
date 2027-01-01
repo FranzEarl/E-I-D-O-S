@@ -18,7 +18,10 @@ python main.py
 
 Type `help` for a hint. It also recognizes greetings, questions about its name,
 status prompts, and thanks. Matching ignores letter case and punctuation.
-Type `exit` or `quit` to close the program.
+During one conversation, you can say `My name is Ada`, ask `What is my name?`,
+or say `forget my name` to clear that stored name. A `reset` command clears the
+stored state as well. State remains in memory only and is cleared when the
+program closes. Type `exit` or `quit` to close the program.
 
 ## What to learn from this version
 
