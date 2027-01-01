@@ -1,0 +1,10 @@
+Words can describe a conversation.
+A chatbot follows rules written by a person.
+Small examples help us see what those rules can and cannot do.
+Some words appear often, while other words appear once.
+Counting words shows patterns, but it does not explain meaning.
+Text can be split into tokens before it is measured.
+Common words such as the and is may be removed in an experiment.
+Removing common words changes the text and can hide useful structure.
+Simple statistics are measurements, not understanding.
+Patterns in this tiny sample do not represent every conversation.

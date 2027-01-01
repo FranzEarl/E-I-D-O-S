@@ -31,7 +31,8 @@ returns a clear fallback for messages it does not recognize. It does not learn
 from the conversation or use an AI service.
 
 The existing tests cover tokenization, supported replies, and the unknown-message
-fallback. The milestones below build on that base.
+fallback. A separate standard-library experiment also reports statistics for a
+small, project-authored corpus.
 
 ## Milestones
 
@@ -78,6 +79,7 @@ behavior are tested, and the program explains what it remembers.
 ### 3. Explore text data and simple statistics
 
 **Depends on:** Milestone 1
+**Status: complete**
 
 **Goal:** Move from hand-written examples to measuring patterns in a small text
 collection.
@@ -97,6 +99,7 @@ the corpus source and usage terms are recorded.
 ### 4. Learn how to evaluate a text system
 
 **Depends on:** Milestone 3
+**Status: next**
 
 **Goal:** Measure behavior against examples that were not used to write or tune
 the rules.
@@ -196,11 +199,9 @@ how that differs from manually written rules.
 
 ## Suggested immediate sequence
 
-1. Finish testing edge cases in the current rule-based conversation loop.
-2. Make overlapping keyword behavior deliberate and add negative examples.
-3. Add a small in-memory conversation-state experiment.
-4. Create a tiny sample corpus and inspect word counts.
-5. Add a basic evaluation set before trying predictive models.
+1. Create a small labeled set of example messages and expected outcomes.
+2. Keep development examples separate from held-out evaluation examples.
+3. Measure errors and fallback rates before trying predictive models.
 
 The roadmap should be revised as experiments raise new questions. A milestone
 can be split, reordered, or dropped when that makes the learning process clearer.
