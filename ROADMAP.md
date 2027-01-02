@@ -32,8 +32,8 @@ from the conversation or use an AI service.
 
 The tests cover tokenization, supported replies, and the unknown-message
 fallback. Separate standard-library experiments report statistics for a small,
-project-authored corpus and evaluate the rule-based intents against labeled
-examples.
+project-authored corpus, evaluate the rule-based intents against labeled
+examples, and predict short word sequences from n-gram counts.
 
 ## Milestones
 
@@ -120,7 +120,7 @@ limitations are discussed alongside the numbers.
 ### 5. Build a tiny n-gram text model
 
 **Depends on:** Milestones 3 and 4
-**Status: next**
+**Status: complete**
 
 **Goal:** See how word frequency and local context can predict text without
 claiming to understand meaning.
@@ -140,6 +140,7 @@ behavior is tested, and its output is compared with the rule-based baseline.
 ### 6. Train a classical intent classifier
 
 **Depends on:** Milestone 4
+**Status: next**
 
 **Goal:** Learn how a model can assign messages to a small set of intents, and
 how that differs from manually written rules.
@@ -201,9 +202,9 @@ how that differs from manually written rules.
 
 ## Suggested immediate sequence
 
-1. Build unigram and bigram counts from the sample corpus.
-2. Predict likely next words and inspect repetitive or incoherent output.
-3. Keep sampling reproducible so model behavior can be tested.
+1. Define and inspect a small intent dataset with an unknown category.
+2. Implement bag-of-words counts and a simple Naive Bayes classifier.
+3. Compare it with the rule-based baseline using held-out examples.
 
 The roadmap should be revised as experiments raise new questions. A milestone
 can be split, reordered, or dropped when that makes the learning process clearer.
