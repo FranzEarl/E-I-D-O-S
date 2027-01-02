@@ -60,6 +60,24 @@ and “Take care” illustrate how specific keyword rules miss alternate wording
 These scores describe only these small examples, not expected performance in
 real conversations.
 
+## Explore word prediction with n-grams
+
+Run the next-word and short-sequence experiment with:
+
+```text
+python ngram.py
+```
+
+The program counts individual words (unigrams) and adjacent word pairs
+(bigrams), predicts the most common next word for a context, then samples a
+short sequence. Use `--seed` to make the sample repeatable, `--start` to pick
+its first word, or provide a different UTF-8 corpus path. If a context was not
+seen in the corpus, generation falls back to unigram frequencies.
+
+Unlike the rule-based chatbot's hand-written reply selection, this experiment
+chooses words from observed counts. It does not model sentence boundaries or
+meaning, so short samples can be repetitive or incoherent.
+
 ## What to learn from this version
 
 - `input()` reads a message and `print()` displays a reply.
@@ -69,6 +87,7 @@ real conversations.
 - Functions give the conversation and reply rules clear jobs.
 - `text_stats.py` counts words in a corpus separately from the interactive chatbot.
 - `evaluate.py` compares the chatbot's rule-selected intent with labeled examples.
+- `ngram.py` predicts and samples words from observed unigram and bigram counts.
 
 ## Learning path
 
