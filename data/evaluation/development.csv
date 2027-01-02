@@ -6,6 +6,7 @@ help,help
 What can you do?,help
 show me your commands,help
 what is your name,name
+what is my name,name_query
 Please tell me your name,name
 My name is Ada,name_set
 Forget my name,name_forget

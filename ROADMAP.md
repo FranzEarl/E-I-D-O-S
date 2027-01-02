@@ -33,7 +33,8 @@ from the conversation or use an AI service.
 The tests cover tokenization, supported replies, and the unknown-message
 fallback. Separate standard-library experiments report statistics for a small,
 project-authored corpus, evaluate the rule-based intents against labeled
-examples, and predict short word sequences from n-gram counts.
+examples, predict short word sequences from n-gram counts, and compare the
+rules with a simple Naive Bayes intent classifier.
 
 ## Milestones
 
@@ -140,7 +141,7 @@ behavior is tested, and its output is compared with the rule-based baseline.
 ### 6. Train a classical intent classifier
 
 **Depends on:** Milestone 4
-**Status: next**
+**Status: complete**
 
 **Goal:** Learn how a model can assign messages to a small set of intents, and
 how that differs from manually written rules.
@@ -162,6 +163,7 @@ how that differs from manually written rules.
 ### 7. Experiment with a very small neural model
 
 **Depends on:** Milestones 3, 4, and 5
+**Status: next**
 
 **Goal:** Understand the basic training loop and learn what a small neural model
   can and cannot do.
@@ -202,9 +204,9 @@ how that differs from manually written rules.
 
 ## Suggested immediate sequence
 
-1. Define and inspect a small intent dataset with an unknown category.
-2. Implement bag-of-words counts and a simple Naive Bayes classifier.
-3. Compare it with the rule-based baseline using held-out examples.
+1. Begin with a tiny character- or word-level prediction task.
+2. Learn vectors, parameters, loss, gradients, and optimization in isolation.
+3. Compare a repeatable small neural experiment with the n-gram model.
 
 The roadmap should be revised as experiments raise new questions. A milestone
 can be split, reordered, or dropped when that makes the learning process clearer.
