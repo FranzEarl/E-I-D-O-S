@@ -34,7 +34,8 @@ The tests cover tokenization, supported replies, and the unknown-message
 fallback. Separate standard-library experiments report statistics for a small,
 project-authored corpus, evaluate the rule-based intents against labeled
 examples, predict short word sequences from n-gram counts, and compare the
-rules with a simple Naive Bayes intent classifier.
+rules with a simple Naive Bayes intent classifier. A small neural word model
+also trains and compares next-word predictions with a bigram baseline.
 
 ## Milestones
 
@@ -163,7 +164,7 @@ how that differs from manually written rules.
 ### 7. Experiment with a very small neural model
 
 **Depends on:** Milestones 3, 4, and 5
-**Status: next**
+**Status: complete**
 
 **Goal:** Understand the basic training loop and learn what a small neural model
   can and cannot do.
@@ -186,6 +187,7 @@ how that differs from manually written rules.
 ### 8. Improve the project as a usable learning tool
 
 **Depends on:** Earlier milestones as needed
+**Status: next**
 
 **Goal:** Make it easy to run and inspect experiments without hiding how they
   work.
@@ -204,9 +206,9 @@ how that differs from manually written rules.
 
 ## Suggested immediate sequence
 
-1. Begin with a tiny character- or word-level prediction task.
-2. Learn vectors, parameters, loss, gradients, and optimization in isolation.
-3. Compare a repeatable small neural experiment with the n-gram model.
+1. Make it easy to select and run the project's separate experiments.
+2. Organize modules only where that makes the concepts clearer.
+3. Keep setup, testing, and model limitations easy to find.
 
 The roadmap should be revised as experiments raise new questions. A milestone
 can be split, reordered, or dropped when that makes the learning process clearer.
