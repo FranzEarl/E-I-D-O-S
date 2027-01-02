@@ -47,18 +47,20 @@ python evaluate.py
 ```
 
 The report keeps development examples separate from held-out examples and
-shows accuracy, fallback rate, and individual errors. To run only the held-out
-set, use `python evaluate.py --split held_out`. The small, hand-written sets
-illustrate measurement rather than estimate real-world performance. The
-held-out examples should be inspected as errors, not used to tune rules and
-then presented as an independent evaluation.
+compares the rules with a from-scratch Naive Bayes classifier trained on the
+development split. It shows accuracy, fallback rate, and individual errors.
+To run only the held-out set, use `python evaluate.py --split held_out`.
+Adjust the model's uncertainty cutoff with `--minimum-confidence` (default
+`0.15`); choose that cutoff using development examples, not the held-out set.
 
-On the current bundled examples, the development split scores 20/20 (100%),
-while the held-out split scores 10/18 (56%) and falls back on 14/18 messages.
-Eight of those fallbacks are false negatives: “Good morning!”, “Who are you?”,
-and “Take care” illustrate how specific keyword rules miss alternate wording.
-These scores describe only these small examples, not expected performance in
-real conversations.
+On the current bundled examples, the rules score 21/21 on development and 10/18
+on held-out examples. Naive Bayes scores 20/21 on its training examples and
+9/18 on held-out examples. The model falls back less often (8/18 versus 14/18
+for the rules), but it also confidently mislabels an unknown question as help.
+Examples such as “Good morning!” and “Take care” show how both approaches miss
+alternate wording. These tiny, hand-written sets illustrate measurement; they
+do not estimate real-world performance, and the model's posterior scores are
+not calibrated confidence estimates.
 
 ## Explore word prediction with n-grams
 
@@ -86,7 +88,8 @@ meaning, so short samples can be repetitive or incoherent.
 - `if` statements match known words and phrases; rule order decides which reply wins when intents overlap.
 - Functions give the conversation and reply rules clear jobs.
 - `text_stats.py` counts words in a corpus separately from the interactive chatbot.
-- `evaluate.py` compares the chatbot's rule-selected intent with labeled examples.
+- `evaluate.py` compares rules and a trained Naive Bayes intent classifier on labeled examples.
+- `intent_classifier.py` learns bag-of-words class probabilities and can fall back when confidence is low.
 - `ngram.py` predicts and samples words from observed unigram and bigram counts.
 
 ## Learning path
@@ -98,7 +101,7 @@ milestones, prerequisites, and completion goals.
 
 ## Checks
 
-Run the chatbot's small standard-library test suite locally with:
+Run the project's standard-library test suite locally with:
 
 ```text
 python -m unittest discover -s tests -v

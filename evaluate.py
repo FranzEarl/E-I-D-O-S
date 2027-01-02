@@ -1,9 +1,13 @@
-"""Evaluate the rule-based chatbot against labeled example messages."""
+"""Compare rule-based and Naive Bayes intent predictions on labeled examples."""
 
 import argparse
 import csv
 from pathlib import Path
 
+from intent_classifier import (
+    DEFAULT_MINIMUM_CONFIDENCE,
+    NaiveBayesIntentClassifier,
+)
 from main import INTENTS, classify_intent
 
 
@@ -31,11 +35,11 @@ def load_examples(path):
     return examples
 
 
-def evaluate_examples(examples):
+def evaluate_examples(examples, predictor=classify_intent):
     """Measure accuracy, fallback rate, and individual classification errors."""
     results = []
     for message, expected in examples:
-        predicted = classify_intent(message)
+        predicted = predictor(message)
         results.append(
             {
                 "message": message,
@@ -59,8 +63,8 @@ def evaluate_examples(examples):
     }
 
 
-def print_report(split, metrics):
-    print(f"{split}: {metrics['correct']}/{metrics['total']} correct "
+def print_report(system, split, metrics):
+    print(f"{system} — {split}: {metrics['correct']}/{metrics['total']} correct "
           f"({metrics['accuracy']:.0%}); {metrics['incorrect']} incorrect")
     print(f"  Fallbacks: {metrics['fallback_count']}/{metrics['total']} "
           f"({metrics['fallback_rate']:.0%})")
@@ -84,12 +88,33 @@ def main():
         default="all",
         help="dataset to run (defaults to both separate splits)",
     )
+    parser.add_argument(
+        "--minimum-confidence",
+        type=float,
+        default=DEFAULT_MINIMUM_CONFIDENCE,
+        help="Naive Bayes confidence cutoff for falling back to unknown",
+    )
     args = parser.parse_args()
     splits = SPLITS if args.split == "all" else (args.split,)
+    development = load_examples(DATA_DIR / "development.csv")
+    try:
+        classifier = NaiveBayesIntentClassifier(
+            minimum_confidence=args.minimum_confidence
+        ).fit(development)
+    except ValueError as error:
+        parser.error(str(error))
 
+    print(f"Naive Bayes minimum confidence: {args.minimum_confidence:.0%}")
     for split in splits:
         examples = load_examples(DATA_DIR / f"{split}.csv")
-        print_report(split.replace("_", " "), evaluate_examples(examples))
+        split_name = split.replace("_", " ")
+        print_report("Rules", split_name, evaluate_examples(examples))
+        report_name = "Naive Bayes (training)" if split == "development" else "Naive Bayes"
+        print_report(
+            report_name,
+            split_name,
+            evaluate_examples(examples, classifier.predict),
+        )
 
 
 if __name__ == "__main__":

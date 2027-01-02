@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from evaluate import DATA_DIR, evaluate_examples, load_examples
+from main import INTENTS
 
 
 class EvaluationTests(unittest.TestCase):
@@ -12,6 +13,7 @@ class EvaluationTests(unittest.TestCase):
 
         self.assertTrue(development)
         self.assertTrue(held_out)
+        self.assertEqual(set(INTENTS), {label for _, label in development})
         self.assertFalse(
             {message for message, _ in development}
             & {message for message, _ in held_out}
