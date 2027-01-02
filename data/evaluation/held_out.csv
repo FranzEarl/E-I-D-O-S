@@ -1,0 +1,19 @@
+message,expected_intent
+Good morning!,greeting
+How can I use this?,help
+Who are you?,name
+What do you call yourself?,name
+Are you doing okay?,status
+Thanks a lot!,thanks
+I appreciate it,thanks
+See you later,goodbye
+Take care,goodbye
+My name is Grace,name_set
+What is my name?,name_query
+Please forget my name,name_forget
+The dog helped its owner,unknown
+This helpful guide is short,unknown
+Can you explain photosynthesis?,unknown
+Write me a poem,unknown
+What is 2 plus 2?,unknown
+The weather is sunny today,unknown

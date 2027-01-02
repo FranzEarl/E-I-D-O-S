@@ -38,6 +38,28 @@ documented in [`data/README.md`](data/README.md). Stop-word removal is only an
 experiment: it discards words that can carry grammatical and contextual
 information.
 
+## Evaluate the rule-based chatbot
+
+Run the labeled examples with:
+
+```text
+python evaluate.py
+```
+
+The report keeps development examples separate from held-out examples and
+shows accuracy, fallback rate, and individual errors. To run only the held-out
+set, use `python evaluate.py --split held_out`. The small, hand-written sets
+illustrate measurement rather than estimate real-world performance. The
+held-out examples should be inspected as errors, not used to tune rules and
+then presented as an independent evaluation.
+
+On the current bundled examples, the development split scores 20/20 (100%),
+while the held-out split scores 10/18 (56%) and falls back on 14/18 messages.
+Eight of those fallbacks are false negatives: “Good morning!”, “Who are you?”,
+and “Take care” illustrate how specific keyword rules miss alternate wording.
+These scores describe only these small examples, not expected performance in
+real conversations.
+
 ## What to learn from this version
 
 - `input()` reads a message and `print()` displays a reply.
@@ -46,6 +68,7 @@ information.
 - `if` statements match known words and phrases; rule order decides which reply wins when intents overlap.
 - Functions give the conversation and reply rules clear jobs.
 - `text_stats.py` counts words in a corpus separately from the interactive chatbot.
+- `evaluate.py` compares the chatbot's rule-selected intent with labeled examples.
 
 ## Learning path
 
