@@ -1,0 +1,21 @@
+message,expected_intent
+hello,greeting
+"Well, hello there!",greeting
+hey,greeting
+help,help
+What can you do?,help
+show me your commands,help
+what is your name,name
+Please tell me your name,name
+My name is Ada,name_set
+Forget my name,name_forget
+reset,reset
+How are you?,status
+How's it going?,status
+thanks,thanks
+Thank you very much,thanks
+bye,goodbye
+see you,goodbye
+They helped me,unknown
+Tell me a story,unknown
+What is the weather tomorrow?,unknown

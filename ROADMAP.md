@@ -30,9 +30,10 @@ messages in a loop, tokenizes text, matches a few keywords and phrases, and
 returns a clear fallback for messages it does not recognize. It does not learn
 from the conversation or use an AI service.
 
-The existing tests cover tokenization, supported replies, and the unknown-message
-fallback. A separate standard-library experiment also reports statistics for a
-small, project-authored corpus.
+The tests cover tokenization, supported replies, and the unknown-message
+fallback. Separate standard-library experiments report statistics for a small,
+project-authored corpus and evaluate the rule-based intents against labeled
+examples.
 
 ## Milestones
 
@@ -99,7 +100,7 @@ the corpus source and usage terms are recorded.
 ### 4. Learn how to evaluate a text system
 
 **Depends on:** Milestone 3
-**Status: next**
+**Status: complete**
 
 **Goal:** Measure behavior against examples that were not used to write or tune
 the rules.
@@ -119,6 +120,7 @@ limitations are discussed alongside the numbers.
 ### 5. Build a tiny n-gram text model
 
 **Depends on:** Milestones 3 and 4
+**Status: next**
 
 **Goal:** See how word frequency and local context can predict text without
 claiming to understand meaning.
@@ -199,9 +201,9 @@ how that differs from manually written rules.
 
 ## Suggested immediate sequence
 
-1. Create a small labeled set of example messages and expected outcomes.
-2. Keep development examples separate from held-out evaluation examples.
-3. Measure errors and fallback rates before trying predictive models.
+1. Build unigram and bigram counts from the sample corpus.
+2. Predict likely next words and inspect repetitive or incoherent output.
+3. Keep sampling reproducible so model behavior can be tested.
 
 The roadmap should be revised as experiments raise new questions. A milestone
 can be split, reordered, or dropped when that makes the learning process clearer.
