@@ -80,6 +80,28 @@ Unlike the rule-based chatbot's hand-written reply selection, this experiment
 chooses words from observed counts. It does not model sentence boundaries or
 meaning, so short samples can be repetitive or incoherent.
 
+## Experiment with a tiny neural word model
+
+Run the from-scratch neural experiment with:
+
+```text
+python neural_experiment.py
+```
+
+It trains a small one-hidden-layer network to predict a word from the previous
+two words. The code implements tanh, softmax, cross-entropy loss, and
+backpropagation with standard-library Python lists. It trains on the first 80%
+of the corpus tokens, compares next-word accuracy against the bigram model on
+the remaining 20%, reports training loss before and after, and prints seeded
+sample sequences from both models. Use `--seed` or `--epochs` to vary the
+repeatable experiment.
+
+On the bundled tiny corpus, neither model predicts any of the 19 held-out next
+words correctly; 13 were absent from training, and neither model gets any of
+the other six right. The network's training loss drops from about 4.0 to 0.1,
+illustrating that fitting training data does not guarantee useful predictions
+on new text. The corpus is too small for a meaningful performance claim.
+
 ## What to learn from this version
 
 - `input()` reads a message and `print()` displays a reply.
@@ -91,6 +113,7 @@ meaning, so short samples can be repetitive or incoherent.
 - `evaluate.py` compares rules and a trained Naive Bayes intent classifier on labeled examples.
 - `intent_classifier.py` learns bag-of-words class probabilities and can fall back when confidence is low.
 - `ngram.py` predicts and samples words from observed unigram and bigram counts.
+- `neural_model.py` implements a tiny next-word neural network and its training loop.
 
 ## Learning path
 
